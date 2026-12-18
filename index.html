@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maskot Bangkantan — Promosi Wisata Banjarmasin 3D &amp; AR</title>
+  <meta name="description"
+    content="Jelajahi maskot 3D Bangkantan dalam mode Augmented Reality (AR) untuk promosi destinasi wisata unggulan Kota Banjarmasin, Kalimantan Selatan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --surface: #12161E;
+      --card: #151A23;
+      --ink: #F4EFE6;
+      --muted: #9AA3B2;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(212, 175, 55, 0.38);
+      --gold: #D4AF37;
+      --gold-hover: #E5C354;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --emerald: #2A7B68;
+      --stage-top: #1E2430;
+      --stage-bottom: #0B0E14;
+      --stage-glow: rgba(212, 175, 55, 0.12);
+    }
+
+    body[data-light="senja"] {
+      --stage-top: #2B201A;
+      --stage-bottom: #0E0B0A;
+      --stage-glow: rgba(232, 146, 72, 0.18);
+    }
+
+    body[data-light="studio"] {
+      --stage-top: #232832;
+      --stage-bottom: #0E1116;
+      --stage-glow: rgba(180, 200, 230, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.06), transparent 42%),
+        radial-gradient(circle at 85% 100%, rgba(42, 123, 104, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+    }
+
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 5px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .region-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-hover);
+      background: var(--gold-soft);
+      border: 1px solid var(--line-strong);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 42%, var(--stage-glow) 0%, transparent 55%),
+        radial-gradient(circle at 50% 40%, var(--stage-top) 0%, var(--stage-bottom) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: background 0.35s ease;
+    }
+
+    model-viewer {
+      display: block;
+      width: 100%;
+      height: 58svh;
+      min-height: 360px;
+      max-height: 640px;
+      --poster-color: transparent;
+      --progress-bar-color: transparent;
+    }
+
+    .stage-tools {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 19, 26, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(25, 31, 42, 0.92);
+      border-color: var(--line-strong);
+    }
+
+    .icon-btn[aria-pressed="false"] {
+      color: var(--muted);
+    }
+
+    .drag-hint {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(15, 19, 26, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .drag-hint.hidden {
+      opacity: 0;
+    }
+
+    .tombol-ar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border: 1px solid rgba(255, 240, 190, 0.35);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #E2BE53 0%, #C59B27 100%);
+      color: #111318;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28);
+      transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tombol-ar:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.38);
+    }
+
+    .tombol-ar:active {
+      transform: translateX(-50%) scale(0.98);
+    }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .loader-track {
+      width: 190px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-hover));
+      transition: width 0.15s ease;
+    }
+
+    .panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 11px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #1B212D;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #101216;
+    }
+
+    .story-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .story-title {
+      margin: 0 0 5px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .story-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .light-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .light-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .light-btn:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--ink);
+    }
+
+    .light-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--line-strong);
+      color: var(--gold-hover);
+    }
+
+    .dest-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dest-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dest-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .dest-list strong {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (min-width: 880px) {
+      .page {
+        padding: 28px 24px 34px;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1.35fr) 365px;
+        gap: 22px;
+      }
+
+      model-viewer {
+        height: min(74vh, 640px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body data-light="malam">
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <p class="brand-eyebrow">Eksplorasi AR · Kota Seribu Sungai</p>
+        <h1>Maskot Bangkantan — Wisata Banjarmasin</h1>
+      </div>
+      <span class="region-badge">Kalimantan Selatan</span>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-wrap" aria-label="Pratinjau 3D Maskot Bangkantan">
+        <div class="drag-hint" id="dragHint">Geser untuk putar · Cubit untuk perbesar</div>
+
+        <div class="stage-tools">
+          <button type="button" class="icon-btn" id="toggleRotate" aria-pressed="true">
+            <span id="rotateLabel">Jeda Putar</span>
+          </button>
+          <button type="button" class="icon-btn" id="resetView">Reset</button>
+        </div>
+
+        <model-viewer id="mascotViewer" src="3d%20model/3dbangkantan.glb"
+          alt="Maskot 3D Bangkantan Duta Wisata Banjarmasin" ar ar-modes="webxr scene-viewer quick-look" camera-controls
+          touch-action="pan-y" auto-rotate auto-rotate-delay="1200" rotation-per-second="16deg" shadow-intensity="1.0"
+          shadow-softness="0.7" exposure="1.05" tone-mapping="commerce" interaction-prompt="none"
+          camera-orbit="0deg 82deg 108%">
+          <div slot="progress-bar" class="loader" id="loader">
+            <span class="loader-label" id="loaderText">Menyiapkan maskot Bangkantan...</span>
+            <div class="loader-track">
+              <div class="loader-bar" id="loaderBar"></div>
+            </div>
+          </div>
+
+          <button slot="ar-button" class="tombol-ar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              <path d="M12 12l8-4.5" />
+              <path d="M12 12v9" />
+              <path d="M12 12L4 7.5" />
+            </svg>
+            Lihat di Ruanganmu (AR)
+          </button>
+        </model-viewer>
+      </section>
+
+      <aside class="panel">
+        <div class="card">
+          <p class="section-label">Sudut Pandang Maskot</p>
+          <div class="chip-row" id="viewButtons">
+            <button type="button" class="chip active" data-view="utuh">Utuh</button>
+            <button type="button" class="chip" data-view="wajah">Wajah</button>
+            <button type="button" class="chip" data-view="samping">Samping</button>
+            <button type="button" class="chip" data-view="atas">Atas</button>
+            <button type="button" class="chip" data-view="belakang">Belakang</button>
+          </div>
+
+          <div class="story-box">
+            <h2 class="story-title" id="storyTitle">Bangkantan, Duta Wisata Banjarmasin</h2>
+            <p class="story-desc" id="storyDesc">
+              Putar 360° untuk melihat karakter ikonik Bekantan kebanggaan Kalimantan Selatan, atau tekan tombol AR di
+              ponsel untuk menghadirkannya langsung di sekitarmu.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Suasana Pencahayaan</p>
+          <div class="light-grid" id="lightButtons">
+            <button type="button" class="light-btn active" data-light="malam">Malam Sungai</button>
+            <button type="button" class="light-btn" data-light="senja">Senja Barito</button>
+            <button type="button" class="light-btn" data-light="studio">Studio Gelap</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Destinasi Unggulan Banjarmasin</p>
+          <ul class="dest-list">
+            <li>
+              <strong>Pasar Terapung Lok Baintan</strong>
+              <span>Pesona tradisi jual-beli di atas perahu jukung pada pagi hari di Sungai Martapura.</span>
+            </li>
+            <li>
+              <strong>Menara Pandang Siring</strong>
+              <span>Ikon tepian sungai untuk menikmati panorama Kota Seribu Sungai dari ketinggian.</span>
+            </li>
+            <li>
+              <strong>Pulau Kembang</strong>
+              <span>Kawasan wisata alam di delta Sungai Barito, rumah bagi kawanan kera dan bekantan.</span>
+            </li>
+            <li>
+              <strong>Masjid Raya Sabilal Muhtadin</strong>
+              <span>Masjid bersejarah nan megah yang menjadi pusat syiar Islam dan ikon arsitektur kota.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Promosi Pariwisata Kota Banjarmasin · Maskot Bangkantan 3D &amp; AR</p>
+      <p>Buka di Chrome (Android) atau Safari (iPhone) untuk pengalaman AR terbaik.</p>
+    </footer>
+  </div>
+
+  <script>
+    const viewer = document.getElementById('mascotViewer');
+    const loader = document.getElementById('loader');
+    const loaderBar = document.getElementById('loaderBar');
+    const loaderText = document.getElementById('loaderText');
+    const dragHint = document.getElementById('dragHint');
+    const toggleRotateBtn = document.getElementById('toggleRotate');
+    const rotateLabel = document.getElementById('rotateLabel');
+    const resetViewBtn = document.getElementById('resetView');
+    const viewButtons = document.querySelectorAll('#viewButtons .chip');
+    const lightButtons = document.querySelectorAll('#lightButtons .light-btn');
+    const storyTitle = document.getElementById('storyTitle');
+    const storyDesc = document.getElementById('storyDesc');
+
+    let modelCenter = { x: 0, y: 0.5, z: 0 };
+    let modelSize = { x: 0.8, y: 1.0, z: 0.8 };
+
+    const views = {
+      utuh: {
+        orbit: '0deg 82deg 108%',
+        yOffset: 0,
+        rotate: true,
+        title: 'Bangkantan, Duta Wisata Banjarmasin',
+        desc: 'Putar 360° untuk melihat karakter ikonik Bekantan kebanggaan Kalimantan Selatan, atau tekan tombol AR di ponsel untuk menghadirkannya langsung di sekitarmu.'
+      },
+      wajah: {
+        orbit: '0deg 80deg 62%',
+        yOffset: 0.16,
+        rotate: false,
+        title: 'Ekspresi & Ciri Khas Bangkantan',
+        desc: 'Sorotan dekat pada wajah ramah dan hidung khas bekantan yang menjadi simbol keramahan warga Banjarmasin.'
+      },
+      samping: {
+        orbit: '72deg 82deg 96%',
+        yOffset: 0,
+        rotate: false,
+        title: 'Siluet Samping Karakter',
+        desc: 'Menampilkan proporsi dan detail pahatan 3D karakter Bangkantan dari sudut samping.'
+      },
+      atas: {
+        orbit: '-24deg 48deg 88%',
+        yOffset: 0.22,
+        rotate: false,
+        title: 'Perspektif Atas',
+        desc: 'Sudut pandang dari atas yang memperlihatkan detail bentuk kepala, telinga, dan bahu maskot.'
+      },
+      belakang: {
+        orbit: '180deg 82deg 108%',
+        yOffset: 0,
+        rotate: false,
+        title: 'Tampak Belakang 360°',
+        desc: 'Sisi punggung karakter yang tetap terjaga utuh dari segala arah saat diputar maupun ditempatkan di ruang nyata.'
+      }
+    };
+
+    const lights = {
+      malam: { exposure: '1.05', shadow: '1.0', softness: '0.7' },
+      senja: { exposure: '0.96', shadow: '1.25', softness: '0.5' },
+      studio: { exposure: '1.18', shadow: '0.75', softness: '0.95' }
+    };
+
+    function setAutoRotate(enabled) {
+      if (enabled) {
+        viewer.setAttribute('auto-rotate', '');
+      } else {
+        viewer.removeAttribute('auto-rotate');
+      }
+      toggleRotateBtn.setAttribute('aria-pressed', String(enabled));
+      rotateLabel.textContent = enabled ? 'Jeda Putar' : 'Putar';
+    }
+
+    function applyView(key) {
+      const v = views[key];
+      if (!v) return;
+      const targetY = (modelCenter.y + modelSize.y * v.yOffset).toFixed(3);
+      viewer.cameraTarget = `${modelCenter.x.toFixed(3)}m ${targetY}m ${modelCenter.z.toFixed(3)}m`;
+      viewer.cameraOrbit = v.orbit;
+      setAutoRotate(v.rotate);
+      storyTitle.textContent = v.title;
+      storyDesc.textContent = v.desc;
+
+      viewButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === key);
+      });
+    }
+
+    viewer.addEventListener('progress', (event) => {
+      const pct = Math.round(event.detail.totalProgress * 100);
+      loaderBar.style.width = `${pct}%`;
+      loaderText.textContent = pct < 100 ? `Menyiapkan maskot Bangkantan (${pct}%)...` : 'Selesai';
+      if (pct >= 100) {
+        setTimeout(() => loader.classList.add('hide'), 200);
+      }
+    });
+
+    viewer.addEventListener('load', () => {
+      modelCenter = viewer.getBoundingBoxCenter();
+      modelSize = viewer.getDimensions();
+      loader.classList.add('hide');
+    });
+
+    viewer.addEventListener('pointerdown', () => {
+      dragHint.classList.add('hidden');
+    }, { once: true });
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyView(btn.dataset.view));
+    });
+
+    lightButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.light;
+        const cfg = lights[mode];
+        document.body.dataset.light = mode;
+        viewer.setAttribute('exposure', cfg.exposure);
+        viewer.setAttribute('shadow-intensity', cfg.shadow);
+        viewer.setAttribute('shadow-softness', cfg.softness);
+
+        lightButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    toggleRotateBtn.addEventListener('click', () => {
+      const active = toggleRotateBtn.getAttribute('aria-pressed') === 'true';
+      setAutoRotate(!active);
+    });
+
+    resetViewBtn.addEventListener('click', () => {
+      applyView('utuh');
+    });
+  </script>
+</body>
+
+</html>
